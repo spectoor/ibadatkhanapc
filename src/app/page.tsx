@@ -2,15 +2,25 @@ import Link from 'next/link';
 import Image from 'next/image';
 import PrayerTimes from "@/components/home/PrayerTimes";
 import SocialFeed from "@/components/home/SocialFeed";
+import EventCard from "@/components/events/EventCard";
 import JsonLd from "@/components/seo/JsonLd";
 import {facebookUrl} from "@/lib/config";
+import {getEvents, type SiteEvent} from "@/lib/events";
 import {getMagribhTime} from "@/lib/prayer";
 import {homeFaq, homeJsonLd} from "@/lib/seo";
 
 // Régénère la page chaque heure pour que l'heure de Magribh reste à jour dans le HTML servi.
 export const revalidate = 3600;
 
-export default function Home() {
+export default async function Home() {
+  // Si Drive ne répond pas, la section est masquée : le reste de l'accueil doit rester à jour.
+  const latestEvents = await getEvents()
+    .then((events) => events.slice(0, 3))
+    .catch((error): SiteEvent[] => {
+      console.error(error);
+      return [];
+    });
+
   return (
     <div className="min-h-screen bg-stone-50">
       <JsonLd data={homeJsonLd} />
@@ -142,16 +152,25 @@ export default function Home() {
 
       <PrayerTimes initialMagribh={getMagribhTime()} />
 
-      {/* Suivez notre actualité */}
+      {/* Vie de la communauté : événements et actualité */}
       <section className="py-12 bg-white">
-        <div className="mx-auto">
-          <div className="text-center mb-12 space-y-4">
-            <p className="text-deep-green/85 font-bold uppercase tracking-wider text-md">Restez Connecté</p>
-            <h2 className="text-4xl md:text-5xl font-bold text-slate-900">Suivez notre actualité</h2>
+        <p className="container mx-auto px-4 mb-4 text-center text-deep-green/85 font-bold uppercase tracking-wider text-md">Vie de la communauté</p>
+
+        {latestEvents.length > 0 && (
+          <div className="container mx-auto px-4 mb-16">
+            <h2 className="mb-12 text-center text-4xl md:text-5xl font-bold text-slate-900">Nos événements</h2>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {latestEvents.map((event) => <EventCard key={event.slug} event={event} />)}
+            </div>
+            <p className="mt-10 text-center">
+              <Link href="/evenements" className="text-deep-green font-semibold underline">Tous les événements</Link>
+            </p>
           </div>
-          <div className="mt-8 text-center text-sm text-slate-500">
-            <SocialFeed />
-          </div>
+        )}
+
+        <h2 className="px-4 text-center text-4xl md:text-5xl font-bold text-slate-900">Suivez notre actualité</h2>
+        <div className="mt-12 text-center text-sm text-slate-500">
+          <SocialFeed />
         </div>
       </section>
 

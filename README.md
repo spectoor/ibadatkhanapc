@@ -73,6 +73,39 @@ pnpm run dev
 - Formulaire d'inscription
 - Lien vers le parrainage HelloAsso
 
+### Événements (/evenements)
+- Liste des événements, puis une page par événement (descriptif et carousel de photos)
+- Les 3 derniers événements apparaissent sur l'accueil
+- Contenu lu dans Google Drive (voir ci-dessous)
+
+## Événements (Google Drive)
+
+### Publier un événement
+Dans le dossier racine Drive, créer un dossier par événement :
+
+```
+Événements du site/
+└── 2026-03-20 Aïd el-Fitr/
+    ├── description.txt
+    ├── 01.jpg
+    └── 02.jpg
+```
+
+- **Nom du dossier** : `AAAA-MM-JJ Nom de l'événement`. Sans date, l'événement est accepté et trié par date de création du dossier. Renommer le dossier change l'adresse de la page.
+- **Descriptif** : un fichier `.txt`, ou à défaut un Google Doc. Seul le texte brut est affiché.
+- **Photos** : triées par nom de fichier, la première sert de couverture. Les autres types de fichiers, dont les vidéos, sont ignorés.
+- **Délai** : les changements apparaissent après 10 minutes environ, lors d'une visite. Une photo supprimée peut rester en cache un jour environ.
+- **Brouillons** : les préparer hors du dossier racine, car tout son contenu est public.
+
+Les photos sont publiques : obtenir l'accord des personnes reconnaissables, et des parents pour les enfants.
+
+### Configuration
+1. Partager le dossier racine : « Tous les utilisateurs disposant du lien », rôle Lecteur.
+2. Dans Google Cloud Console, activer **Google Drive API** et créer une clé API restreinte à cette API.
+3. Renseigner les variables de `.env.example` dans `.env.local` et chez l'hébergeur, puis redéployer :
+   - `GOOGLE_DRIVE_API_KEY` : la clé API
+   - `GOOGLE_DRIVE_EVENTS_FOLDER_ID` : la fin de l'URL du dossier racine
+
 ## Personnalisation
 
 ### Couleurs

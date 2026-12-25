@@ -20,6 +20,7 @@ export function GET() {
 
 - [Accueil et horaires de prière](${siteUrl}/): présentation, horaires du jour, dons
 - [La Madressah](${siteUrl}/madressah): programme, horaires des cours, imam, inscription
+- [Événements](${siteUrl}/evenements): photos et récits des événements
 
 ## Liens officiels
 

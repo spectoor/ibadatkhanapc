@@ -10,6 +10,7 @@ export default function Footer() {
   const navigationLinks = [
     { href: "/", label: "L'Ibadat Khana" },
     { href: "/madressah", label: "La Madressah" },
+    { href: "/evenements", label: "Événements" },
     { href: facebookUrl, label: "Notre actualité", external: true },
     { href: helloAssoUrl, label: "Faire un don", external: true },
   ];

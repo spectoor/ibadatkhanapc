@@ -106,6 +106,13 @@ export default function Header() {
               Madressah
             </Link>
             <Link
+              href="/evenements"
+              className="block text-slate-700 hover:text-deep-green transition-colors py-2"
+              onClick={(e) => handleNavClick(e, '/evenements')}
+            >
+              Événements
+            </Link>
+            <Link
               href={facebookUrl}
               className="block text-slate-700 hover:text-deep-green transition-colors py-2"
               onClick={(e) => handleNavClick(e, 'external')}
