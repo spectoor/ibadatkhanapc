@@ -40,22 +40,22 @@ ibadatkhanapc/
 
 1. Installer les dépendances :
 ```bash
-npm install
+pnpm install
 ```
 
 2. Lancer le serveur de développement :
 ```bash
-npm run dev
+pnpm run dev
 ```
 
 3. Ouvrir [http://localhost:3000](http://localhost:3000) dans votre navigateur.
 
 ## Scripts disponibles
 
-- `npm run dev` - Lance le serveur de développement
-- `npm run build` - Crée une version de production
-- `npm start` - Lance le serveur de production
-- `npm run lint` - Vérifie le code avec ESLint
+- `pnpm run dev` - Lance le serveur de développement
+- `pnpm run build` - Crée une version de production
+- `pnpm start` - Lance le serveur de production
+- `pnpm run lint` - Vérifie le code avec ESLint
 
 ## Pages
 

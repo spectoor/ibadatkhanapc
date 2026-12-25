@@ -1,8 +1,8 @@
 import { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: "Madressah de Plateau Caillou - École Coranique à Saint-Paul, La Réunion",
-  description: "La Madressah de Plateau Caillou (Saint-Paul, La Réunion 97460) est une école coranique islamique proposant des cours de Tajwid, Hifz (mémorisation du Coran), Aqida, Fiqh, histoire islamique et Akhlaq pour enfants et adolescents. Cotisation : 10€/mois ou 100€/an. Enseignant : Imam Mw Ahmad Mamode.",
+  title: { absolute: "Madressah de Plateau Caillou - École coranique à Saint-Paul" },
+  description: "École coranique à Plateau Caillou, Saint-Paul (La Réunion) : cours de Tajwid, Hifz, Aqida et Fiqh pour enfants et adolescents. Horaires, tarifs et inscription.",
   keywords: [
     "Madressah Réunion",
     "Madressah Plateau Caillou",
@@ -30,8 +30,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: '/madressah.jpg',
-        width: 1200,
-        height: 630,
+        width: 700,
+        height: 500,
         alt: "Madressah de Plateau Caillou - École coranique islamique à Saint-Paul, La Réunion",
       },
     ],

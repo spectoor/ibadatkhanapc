@@ -8,7 +8,7 @@ export const helloAssoUrl = 'https://www.helloasso.com/associations/association-
 export const prayerTimes = [
   {
     prayer: 'Fadjr',
-    time: '05:50'
+    time: '05:10'
   },
   {
     prayer: 'Zohr',
@@ -20,7 +20,7 @@ export const prayerTimes = [
   },
   {
     prayer: 'Assr',
-    time: '17:00'
+    time: '17:30'
   },
   {
     prayer: 'Magribh',
@@ -28,17 +28,24 @@ export const prayerTimes = [
   },
   {
     prayer: 'Icha',
-    time: '19:40'
+    time: '20:45'
   },
 ];
 
 export const madressahTimes = [
   {
     days: 'Lundi - Mardi - Jeudi - Vendredi',
-    time : '16h15 - 18h00'
+    time : '16h15 - 18h00',
+    // Mêmes horaires, au format schema.org : à modifier ensemble
+    dayOfWeek: ['Monday', 'Tuesday', 'Thursday', 'Friday'],
+    opens: '16:15',
+    closes: '18:00'
   },
   {
     days: 'Mercredi - Samedi',
-    time : '14h00 - 16h00'
+    time : '14h00 - 16h00',
+    dayOfWeek: ['Wednesday', 'Saturday'],
+    opens: '14:00',
+    closes: '16:00'
   }
 ]

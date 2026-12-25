@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import JsonLd from "@/components/seo/JsonLd";
+import { siteJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: {
-    default: "Ibadat Khana Noor-e-Habibia - Mosquée de Plateau Caillou, Saint-Paul, La Réunion",
+    default: "Ibadat Khana - Mosquée de Plateau Caillou, Saint-Paul (Réunion)",
     template: "%s | Ibadat Khana Noor-e-Habibia",
   },
-  description: "L'Ibadat Khana Noor-e-Habibia est la mosquée de Plateau Caillou à Saint-Paul, La Réunion (97460). Gérée par l'AMSPC, elle propose des prières quotidiennes en congrégation et une Madressah (école coranique) pour enfants et adolescents. Contact : ibadatkhanapc@gmail.com — +262 692 78 78 13.",
+  description: "Mosquée de Plateau Caillou à Saint-Paul, La Réunion : horaires de prière du jour, prière du vendredi, Madressah pour enfants et adolescents, dons et contact.",
   keywords: [
     "Ibadat Khana Noor-e-Habibia",
     "mosquée Plateau Caillou",
@@ -51,8 +52,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: '/ibadat.jpg',
-        width: 1200,
-        height: 630,
+        width: 700,
+        height: 500,
         alt: "Ibadat Khana de Plateau Caillou",
       },
     ],
@@ -91,21 +92,18 @@ export default function RootLayout({
     <html lang="fr">
       <head>
         <link rel="manifest" href="/manifest.json" />
-        <link rel="icon" href="/logo-ibadat.png" />
-        <link rel="apple-touch-icon" href="/logo-ibadat.png" />
+        <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <meta name="theme-color" content="#1e4a30" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
       </head>
       <body>
+        <JsonLd data={siteJsonLd} />
         <Header />
         <main className="min-h-screen">{children}</main>
         <Footer />
-        <Script
-          src="https://www.powr.io/powr.js?platform=hostinger"
-          strategy="beforeInteractive"
-        />
       </body>
     </html>
   );

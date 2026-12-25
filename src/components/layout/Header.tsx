@@ -51,7 +51,7 @@ export default function Header() {
               />
             </div>
             <div className="hidden md:block">
-              <h1 className={scrolled ? 'text-2xl font-bold text-deep-green tracking-tight' : 'text-2xl font-bold text-gold tracking-tight'}>Ibadat Khana Noor-e-Habibia</h1>
+              <p className={scrolled ? 'text-2xl font-bold text-deep-green tracking-tight' : 'text-2xl font-bold text-gold tracking-tight'}>Ibadat Khana Noor-e-Habibia</p>
               <p className={scrolled ? 'text-sm text-dark-gray' : 'text-sm text-white'}>Saint-Paul</p>
             </div>
           </Link>
@@ -74,6 +74,8 @@ export default function Header() {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label={mobileMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+            aria-expanded={mobileMenuOpen}
             className="lg:hidden text-slate-700 hover:text-amber-600 transition-colors"
           >
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
