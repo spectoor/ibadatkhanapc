@@ -3,7 +3,7 @@ import Image from "next/image";
 import { formatEventDate, type SiteEvent } from "@/lib/events";
 
 export default function EventCard({ event }: { event: SiteEvent }) {
-  const { slug, title, date, description, photos } = event;
+  const { slug, title, date, description, cover } = event;
 
   return (
     <Link
@@ -11,9 +11,9 @@ export default function EventCard({ event }: { event: SiteEvent }) {
       className="group flex flex-col overflow-hidden rounded-2xl bg-white shadow-xl hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2"
     >
       <div className="aspect-video relative overflow-hidden bg-deep-green/90">
-        {photos.length > 0 && (
+        {cover && (
           <Image
-            src={photos[0].src}
+            src={cover}
             alt=""
             fill
             sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"

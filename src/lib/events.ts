@@ -6,7 +6,8 @@ const driveApi = 'https://www.googleapis.com/drive/v3/files';
 const folderMimeType = 'application/vnd.google-apps.folder';
 const googleDocMimeType = 'application/vnd.google-apps.document';
 
-export type EventPhoto = { id: string; src: string };
+/** Photo ou vidéo d'un événement ; pour une vidéo, `src` est l'adresse de sa miniature. */
+export type EventMedia = { id: string; kind: 'photo' | 'video'; src: string };
 
 export type SiteEvent = {
   slug: string;
@@ -14,7 +15,9 @@ export type SiteEvent = {
   /** Date au format AAAA-MM-JJ, absente si le dossier n'a pas de préfixe de date. */
   date?: string;
   description: string;
-  photos: EventPhoto[];
+  media: EventMedia[];
+  /** Première photo, ou à défaut miniature de la première vidéo. */
+  cover?: string;
 };
 
 type DriveFile = { id: string; name: string; mimeType: string; createdTime: string };
@@ -75,7 +78,15 @@ async function readDescription(files: DriveFile[]): Promise<string> {
   return decodeText(await response.arrayBuffer()).replace(/\r\n?/g, '\n').trim();
 }
 
-const isPhoto = ({ mimeType }: DriveFile) => mimeType.startsWith('image/') && mimeType !== 'image/svg+xml';
+function mediaKind({ mimeType }: DriveFile): EventMedia['kind'] | null {
+  if (mimeType.startsWith('video/')) return 'video';
+  return mimeType.startsWith('image/') && mimeType !== 'image/svg+xml' ? 'photo' : null;
+}
+
+function toMedia(file: DriveFile): EventMedia[] {
+  const kind = mediaKind(file);
+  return kind ? [{ id: file.id, kind, src: `/evenements/photos/${file.id}` }] : [];
+}
 
 /** « 2026-03-20 Aïd el-Fitr » → date et titre ; sans préfixe valide, tout le nom sert de titre. */
 function parseFolderName(name: string): { title: string; date?: string } {
@@ -108,11 +119,13 @@ async function loadEvents(folderId: string): Promise<SiteEvent[]> {
 
   const events = await Promise.all(folders.map(async (folder) => {
     const files = await listFolder(folder.id);
+    const media = files.flatMap(toMedia);
     return {
       ...parseFolderName(folder.name),
       folder,
       description: await readDescription(files),
-      photos: files.filter(isPhoto).map(({ id }) => ({ id, src: `/evenements/photos/${id}` })),
+      media,
+      cover: (media.find(({ kind }) => kind === 'photo') ?? media[0])?.src,
     };
   }));
 
@@ -121,7 +134,7 @@ async function loadEvents(folderId: string): Promise<SiteEvent[]> {
   const isUnique = (slug: string) => slug !== '' && slugs.filter((other) => other === slug).length === 1;
 
   return events
-    .filter(({ description, photos }) => description || photos.length > 0)
+    .filter(({ description, media }) => description || media.length > 0)
     .sort((a, b) => {
       const day = ({ date, folder }: typeof a) => date ?? folder.createdTime.slice(0, 10);
       return day(b).localeCompare(day(a)) || byName(a.title, b.title);
@@ -159,10 +172,10 @@ export async function getEvent(slug: string): Promise<SiteEvent | undefined> {
 
 const webImageTypes = ['image/jpeg', 'image/png', 'image/webp'];
 
-/** Télécharge une photo publiée, ou renvoie null si elle n'appartient à aucun événement. */
+/** Télécharge une photo publiée ou la miniature d'une vidéo, ou renvoie null si l'identifiant n'appartient à aucun événement. */
 export async function fetchEventPhoto(id: string): Promise<Response | null> {
   const events = await getEvents();
-  if (!events.some(({ photos }) => photos.some((photo) => photo.id === id))) return null;
+  if (!events.some(({ media }) => media.some((item) => item.id === id))) return null;
 
   const metadata = await driveFetch(`/${id}`, { fields: 'mimeType,thumbnailLink' }, { cache: 'no-store' });
   const { mimeType, thumbnailLink }: { mimeType: string; thumbnailLink?: string } = await metadata.json();
@@ -178,7 +191,7 @@ export async function fetchEventPhoto(id: string): Promise<Response | null> {
   }
 
   if (!webImageTypes.includes(mimeType)) {
-    throw new Error(`Google Drive : photo ${id} (${mimeType}) sans miniature exploitable`);
+    throw new Error(`Google Drive : fichier ${id} (${mimeType}) sans miniature exploitable`);
   }
   return driveFetch(`/${id}`, { alt: 'media' }, { cache: 'no-store' });
 }

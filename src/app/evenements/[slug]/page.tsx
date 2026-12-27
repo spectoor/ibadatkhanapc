@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import PhotoCarousel from "@/components/events/PhotoCarousel";
+import MediaCarousel from "@/components/events/MediaCarousel";
 import { formatEventDate, getEvent } from "@/lib/events";
 
 export const revalidate = 600;
@@ -18,11 +18,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!event) notFound();
 
   const { slug, title, date } = event;
+  const content = event.media.some(({ kind }) => kind === 'photo') ? 'photos' : 'vidéos';
   const summary = event.description.replace(/\s+/g, ' ');
   const description = summary.length > 160
     ? `${summary.slice(0, 159).trimEnd()}…`
-    : summary || `${title}${date ? `, ${formatEventDate(date)}` : ''} : photos de l'événement à l'Ibadat Khana de Plateau Caillou.`;
-  const images = [event.photos[0]?.src ?? '/ibadat.jpg'];
+    : summary || `${title}${date ? `, ${formatEventDate(date)}` : ''} : ${content} de l'événement à l'Ibadat Khana de Plateau Caillou.`;
+  const images = [event.cover ?? '/ibadat.jpg'];
 
   return {
     title,
@@ -45,7 +46,7 @@ export default async function EventPage({ params }: Props) {
   const event = await getEvent((await params).slug);
   if (!event) notFound();
 
-  const { title, date, description, photos } = event;
+  const { title, date, description, media } = event;
 
   return (
     <div className="min-h-screen bg-stone-50">
@@ -67,7 +68,7 @@ export default async function EventPage({ params }: Props) {
               {description}
             </p>
           )}
-          {photos.length > 0 && <PhotoCarousel photos={photos} title={title} />}
+          {media.length > 0 && <MediaCarousel media={media} title={title} />}
           <p className="text-center">
             <Link href="/evenements" className="text-deep-green font-semibold underline">
               Tous les événements

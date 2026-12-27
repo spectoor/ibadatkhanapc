@@ -74,7 +74,7 @@ pnpm run dev
 - Lien vers le parrainage HelloAsso
 
 ### Événements (/evenements)
-- Liste des événements, puis une page par événement (descriptif et carousel de photos)
+- Liste des événements, puis une page par événement (descriptif et carousel de photos et vidéos)
 - Les 3 derniers événements apparaissent sur l'accueil
 - Contenu lu dans Google Drive (voir ci-dessous)
 
@@ -88,16 +88,18 @@ Dans le dossier racine Drive, créer un dossier par événement :
 └── 2026-03-20 Aïd el-Fitr/
     ├── description.txt
     ├── 01.jpg
-    └── 02.jpg
+    ├── 02.jpg
+    └── 03.mp4
 ```
 
 - **Nom du dossier** : `AAAA-MM-JJ Nom de l'événement`. Sans date, l'événement est accepté et trié par date de création du dossier. Renommer le dossier change l'adresse de la page.
 - **Descriptif** : un fichier `.txt`, ou à défaut un Google Doc. Seul le texte brut est affiché.
-- **Photos** : triées par nom de fichier, la première sert de couverture. Les autres types de fichiers, dont les vidéos, sont ignorés.
+- **Photos** : triées par nom de fichier, la première sert de couverture. Les autres types de fichiers sont ignorés.
+- **Vidéos** : MP4 ou MOV, triées avec les photos et lues dans le lecteur Google Drive. Après le dépôt, Drive doit traiter la vidéo avant qu'elle soit lisible. Sa miniature sert de couverture si l'événement n'a pas de photo.
 - **Délai** : les changements apparaissent après 10 minutes environ, lors d'une visite. Une photo supprimée peut rester en cache un jour environ.
 - **Brouillons** : les préparer hors du dossier racine, car tout son contenu est public.
 
-Les photos sont publiques : obtenir l'accord des personnes reconnaissables, et des parents pour les enfants.
+Les photos et vidéos sont publiques : obtenir l'accord des personnes reconnaissables, et des parents pour les enfants.
 
 ### Configuration
 1. Partager le dossier racine : « Tous les utilisateurs disposant du lien », rôle Lecteur.
